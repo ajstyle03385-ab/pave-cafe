@@ -1,0 +1,5 @@
+# Full-size original photos (67 MB) and review sheets stay on the computer; the site uses the web copies in site/img.
+images/
+preview/
+.DS_Store
+__pycache__/
