@@ -49,7 +49,7 @@ def nav(page):
     home = '' if page == 'home' else 'index.html'
     solid = '' if page == 'home' else ' solid'
     return f'''<nav class="nav{solid}" aria-label="Main">
-  <div class="l"><a href="menu.html"{cur('menu')}>Menu</a><a href="menu.html#hot-beverages">Coffee Bar</a><a href="{home}#about">About</a></div>
+  <div class="l"><a href="menu.html"{cur('menu')}>Menu</a><a href="menu.html#winter-menu">Winter Menu</a><a href="{home}#about">About</a></div>
   <a class="logo" href="index.html" aria-label="Pavé Cafe home"><b>PAVÉ</b><span>CAFE</span></a>
   <div class="r"><a href="{home}#member">Membership</a><a href="{home}#visit">Contact</a><a class="btn line" href="{home}#reserve">Book a Table</a></div>
   <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
@@ -59,7 +59,7 @@ def nav(page):
 
 FOOT = '''<footer>
   <div class="logo"><b style="font-size:54px">PAVÉ</b><span style="font-size:13px">CAFE</span></div>
-  <div class="links"><a href="menu.html">Menu</a><a href="menu.html#hot-beverages">Coffee Bar</a><a href="index.html#reserve">Book a Table</a><a href="index.html#member">Membership</a><a href="index.html#visit">Contact</a></div>
+  <div class="links"><a href="menu.html">Menu</a><a href="menu.html#winter-menu">Winter Menu</a><a href="index.html#reserve">Book a Table</a><a href="index.html#member">Membership</a><a href="index.html#visit">Contact</a></div>
   <small>© 2026 Pavé Cafe · Photos: Unsplash</small>
 </footer>
 <script src="assets/config.js?v={ver}"></script>
@@ -73,10 +73,10 @@ signature = [
     ('06-Steaks/01-Pave-Mushroom-Steak.jpg', 'Pavé Mushroom Steak', 'Grilled tenderloin, mushroom sauce, mash'),
     ('07-Pastas/01-Alfredo-Pasta.jpg', 'Pavé Alfredo', 'Roast chicken in alfredo &amp; mushroom sauce'),
     ('09-Pizza/01-Pave-Pizza.jpg', 'Pavé Pizza', 'Steak strips, mushroom, olive, jalapeño'),
-    ('11-Desserts/06-Molten-Lava-Ice-Cream.jpg', 'Molten Lava', 'Warm chocolate cake with ice cream'),
+    ('04-Poultry/03-Chicken-Parmigiana.jpg', 'Chicken Parmigiana', 'Crusted chicken, marinara, spaghetti, cheese'),
 ]
 price = {m['name']: m['price'] for m in menu}
-alias = {'Pavé Mushroom Steak': 'Pave Mushroom Steak', 'Pavé Alfredo': 'Pave Alfredo Pasta', 'Pavé Pizza': 'Pave Pizza', 'Molten Lava': 'Molten Lava with Ice Cream'}
+alias = {'Pavé Mushroom Steak': 'Pave Mushroom Steak', 'Pavé Alfredo': 'Pave Alfredo Pasta', 'Pavé Pizza': 'Pave Pizza', 'Chicken Parmigiana': 'Classic Chicken Parmigiana'}
 
 def price_of(name):
     for key in (name, alias.get(name, '')):
@@ -89,12 +89,12 @@ dishes = '\n'.join(
     for i, (f, n, d) in enumerate(signature)
 )
 
-marquee_words = ['Coffee', 'Steaks', 'Fresh Pasta', 'Wood-fired Pizza', 'Matcha', 'Desserts', 'Mojitos']
+marquee_words = ['Steaks', 'Fresh Pasta', 'Wood-fired Pizza', 'Sea Food', 'Burgers', 'Winter Menu', 'Starters']
 marquee_one = ''.join(f'<span>{w}</span><i>✦</i>' for w in marquee_words)
 
 home = HEAD.format(
-    title='Pavé Cafe — Coffee, Kitchen &amp; Bar',
-    desc='Pavé Cafe: specialty coffee, matcha, steaks, fresh pasta and wood-fired pizza. Book a table or become a member.',
+    title='Pavé Cafe — Steaks, Pasta &amp; Pizza',
+    desc='Pavé Cafe: steaks, fresh pasta, wood-fired pizza, sea food and burgers. Book a table or become a member.',
     preload='<link rel="preload" as="image" href="img/l/04-Poultry/04-Chicken-Teriyaki.jpg" fetchpriority="high">\n',
 ) + nav('home') + f'''
 <header class="hero">
@@ -111,13 +111,13 @@ home = HEAD.format(
 
 <main id="main">
 <section class="intro" id="about">
-  <div class="float" data-speed="0.25" style="width:250px;height:250px;left:-40px;top:90px"><img src="{P('m/12-Hot-Beverages/02-Caffe-Latte.jpg')}" alt="" loading="lazy" decoding="async"></div>
-  <div class="float" data-speed="0.12" style="width:170px;height:170px;left:170px;bottom:60px"><img src="{P('s/11-Desserts/03-Pave-Cheesecake-Slice.jpg')}" alt="" loading="lazy" decoding="async"></div>
+  <div class="float" data-speed="0.25" style="width:250px;height:250px;left:-40px;top:90px"><img src="{P('m/03-Salads/01-Caesar-Salad.jpg')}" alt="" loading="lazy" decoding="async"></div>
+  <div class="float" data-speed="0.12" style="width:170px;height:170px;left:170px;bottom:60px"><img src="{P('s/02-Soup/01-Mushroom-Veloute-Soup.jpg')}" alt="" loading="lazy" decoding="async"></div>
   <div class="float" data-speed="0.32" style="width:290px;height:290px;right:-60px;top:150px"><img src="{P('m/07-Pastas/02-Penne-Pasta.jpg')}" alt="" loading="lazy" decoding="async"></div>
-  <div class="float keep" data-speed="0.18" style="width:130px;height:130px;right:260px;top:70px"><img src="{P('s/14-Matcha/01-Classic-Matcha.jpg')}" alt="" loading="lazy" decoding="async"></div>
+  <div class="float keep" data-speed="0.18" style="width:130px;height:130px;right:260px;top:70px"><img src="{P('s/01-Starters/01-Quesadilla.jpg')}" alt="" loading="lazy" decoding="async"></div>
   <div class="eyebrow rv">Welcome to Pavé</div>
-  <h2 class="rv d1">A neighbourhood cafe where good coffee, honest cooking and <em>unhurried</em> company come together.</h2>
-  <p class="rv d2">From a morning cappuccino to a tenderloin at midnight, every plate is made in-house and served the way we like to eat ourselves.</p>
+  <h2 class="rv d1">A neighbourhood cafe where good food, honest cooking and <em>unhurried</em> company come together.</h2>
+  <p class="rv d2">From a quesadilla at noon to a tenderloin at midnight, every plate is made in-house and served the way we like to eat ourselves.</p>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track">{marquee_one * 2}{marquee_one * 2}</div></div>
@@ -128,8 +128,8 @@ home = HEAD.format(
     <div class="rv d1"><span class="num">01 — The Kitchen</span><h3>Grill, pasta &amp; the sea</h3><p>Tenderloin with mushroom sauce, pan-seared salmon, hand-rolled lasagna. A short, honest menu cooked to order.</p><a class="btn solid" href="menu.html">Explore the Menu</a></div>
   </section>
   <section class="split rev">
-    <div class="media dbl rv"><div class="ph rv-img"><img data-speed="0.1" src="img/l/12-Hot-Beverages/01-Cappuccino.jpg" alt="Cappuccino at the Pavé coffee bar" loading="lazy" decoding="async"></div><div class="stamp" data-speed="0.2"><img src="{P('s/14-Matcha/02-Spanish-Matcha.jpg')}" alt="" loading="lazy" decoding="async"></div></div>
-    <div class="rv d1"><span class="num">02 — The Coffee Bar</span><h3>Coffee, matcha &amp; something cold</h3><p>Spanish lattes, pistachio iced lattes, ceremonial matcha and nine kinds of mojito, all day long.</p><a class="btn line" style="color:var(--green)" href="menu.html#hot-beverages">See the Bar Menu</a></div>
+    <div class="media dbl rv"><div class="ph rv-img"><img data-speed="0.1" src="img/l/10-Winter-Menu/05-Jumbo-Prawn.jpg" alt="Grilled jumbo prawns at Pavé" loading="lazy" decoding="async"></div><div class="stamp" data-speed="0.2"><img src="{P('s/10-Winter-Menu/02-Sea-Food-Basket.jpg')}" alt="" loading="lazy" decoding="async"></div></div>
+    <div class="rv d1"><span class="num">02 — Winter Menu</span><h3>Prawns, soup &amp; the sea</h3><p>Jumbo prawns in garlic butter, chili garlic and Tuscan prawns, a sea food basket and a thick cheddar soup.</p><a class="btn line" style="color:var(--green)" href="menu.html#winter-menu">See the Winter Menu</a></div>
   </section>
 </div>
 
@@ -182,7 +182,7 @@ home = HEAD.format(
         <div class="f"><label for="m-phone">Phone / WhatsApp</label><input id="m-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="03XX XXXXXXX"></div>
         <div class="f"><label for="m-birthday">Birthday</label><input id="m-birthday" name="birthday" type="date" required min="1900-01-01" autocomplete="bday"></div>
         <div class="f" data-branch-field="m-branch"><label for="m-branch">Restaurant</label></div>
-        <div class="f s6"><label for="m-fav">Favourite dish or address <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="m-fav" name="favourite" maxlength="200" placeholder="e.g. Spanish Latte"></div>
+        <div class="f s6"><label for="m-fav">Favourite dish or address <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="m-fav" name="favourite" maxlength="200" placeholder="e.g. Pavé Mushroom Steak"></div>
       </div>
       <label class="tick"><input type="checkbox" name="offers" value="yes"><span>Yes, send me Pavé offers and news on WhatsApp. You can stop them at any time.</span></label>
       <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -227,11 +227,11 @@ on = ' class="on"'
 tabs = ''.join(f'<a href="#{slug(c)}"{on if i == 0 else ""}>{e(c)}</a>' for i, c in enumerate(cats))
 menu_page = HEAD.format(
     title='Menu — Pavé Cafe',
-    desc='The full Pavé Cafe menu: starters, steaks, pasta, pizza, desserts, coffee, matcha and mojitos.',
+    desc='The full Pavé Cafe menu: starters, soup, salads, mains, sea food, steaks, pasta, burgers, pizza and the winter menu.',
     preload='',
 ) + nav('menu') + f'''
 <main id="main">
-<div class="phead"><div class="eyebrow">Kitchen &amp; Bar</div><h1>Our Menu</h1><p>Prices in Pakistani Rupees, taxes as applicable.</p></div>
+<div class="phead"><div class="eyebrow">Made with love, served with joy</div><h1>Our Menu</h1><p>Prices in Pakistani Rupees. All prices are exclusive of taxes.</p></div>
 <div class="tabs" role="navigation" aria-label="Menu sections">{tabs}</div>
 <div class="wrap">
 {chr(10).join(sections)}
