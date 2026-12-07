@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Builds the Pavé Cafe website pages (site/index.html, site/menu.html) from menu.json.
-Run: python3 tools/build_site.py   (re-run after changing menu.json)"""
+"""Builds the Pavé Cafe website (site/) from menu.json and settings.json.
+Run: python3 tools/build_site.py   (re-run after changing menu.json or settings.json)"""
 import html, json, os, re
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
 menu = json.load(open(os.path.join(ROOT, 'menu.json')))
 e = html.escape
+S = json.load(open(os.path.join(ROOT, 'settings.json')))
+SITE_URL = S['site_url'].strip().rstrip('/')
+if SITE_URL and not re.match(r'^https://[^/\s]+(/[^\s]*)?$', SITE_URL):
+    raise SystemExit('settings.json: site_url must start with https://, e.g. https://pavecafe.pk')
+TEL = 'tel:' + re.sub(r'[^0-9+]', '', S['phone'])
+MAP = quote(S['map_query'])
 
 
 def img(size, rel):
@@ -28,7 +35,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="theme-color" content="#233721">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="img/l/04-Poultry/04-Chicken-Teriyaki.jpg">
+{{og}}
 <meta name="apple-mobile-web-app-title" content="Pavé">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +112,7 @@ home = HEAD.format(
     <p class="tag intro-in d2">Slow mornings, long lunches &amp; warm evenings.</p>
     <div class="ctas intro-in d3"><a class="btn cream" href="#reserve">Book a Table</a><a class="btn line" href="menu.html">View Menu</a></div>
   </div>
-  <div class="meta intro-in d4"><span>Open daily · 12 pm – 1 am</span><span class="scroll-cue">Scroll</span><span>Become a member ✦</span></div>
+  <div class="meta intro-in d4"><span>{e(S['hours_short'])}</span><span class="scroll-cue">Scroll</span><span>Become a member ✦</span></div>
 </header>
 <a class="badge" href="#reserve" aria-label="Book a table"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="c" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text font-family="Jost" font-size="11.5" letter-spacing="3.2" fill="#233721" font-weight="600"><textPath href="#c">BOOK A TABLE · RESERVE NOW · BOOK A TABLE · </textPath></text></svg><b>P</b></a>
 
@@ -193,9 +200,9 @@ home = HEAD.format(
 </div>
 
 <div class="wrap"><section class="visit" id="visit">
-  <div class="rv"><h5>Address</h5><p>Your street address,<br>Area, City</p><a class="u" href="https://maps.google.com/?q=Pave+Cafe" target="_blank" rel="noopener">Get directions</a></div>
-  <div class="rv d1"><h5>Opening hours</h5><p>Mon – Thu · 12 pm – 12 am<br>Fri – Sun · 12 pm – 1 am</p><a class="u" href="tel:+923000000000">Call us</a></div>
-  <div class="map dbl rv d2"><iframe title="Map to Pavé Cafe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pave%20Cafe&amp;z=14&amp;output=embed"></iframe></div>
+  <div class="rv"><h5>Address</h5><p>{',<br>'.join(e(a) for a in S['address'])}</p><a class="u" href="https://maps.google.com/?q={MAP}" target="_blank" rel="noopener">Get directions</a></div>
+  <div class="rv d1"><h5>Opening hours</h5><p>{'<br>'.join(e(h) for h in S['hours'])}</p><a class="u" href="{TEL}">Call us · {e(S['phone'])}</a></div>
+  <div class="map dbl rv d2"><iframe title="Map to Pavé Cafe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={MAP}&amp;z=14&amp;output=embed"></iframe></div>
 </section></div>
 </main>
 ''' + FOOT
@@ -240,10 +247,57 @@ menu_page = HEAD.format(
 </main>
 ''' + FOOT
 
+# ---------- 404 ----------
+not_found = HEAD.format(title='Page not found — Pavé Cafe', desc='This page could not be found.', preload='') + nav('404') + '''
+<main id="main">
+<div class="phead"><div class="eyebrow">404</div><h1>Page not found</h1><p>This page has moved or never existed.</p>
+<p style="margin-top:28px"><a class="btn solid" href="index.html">Home</a> <a class="btn line" style="color:var(--green)" href="menu.html">Menu</a></p></div>
+</main>
+''' + FOOT
+
+
+def finish(page, path):
+    og_image = (SITE_URL + '/' if SITE_URL else '') + 'img/l/04-Poultry/04-Chicken-Teriyaki.jpg'
+    og = f'<meta property="og:image" content="{og_image}">'
+    if SITE_URL and path:
+        url = SITE_URL + '/' + ('' if path == 'index.html' else path)
+        og += f'\n<meta property="og:url" content="{url}">\n<link rel="canonical" href="{url}">'
+    if not path:
+        # The 404 page is shown at any address, e.g. /a/b: its links must start from the site's top folder.
+        base = (re.sub(r'^https://[^/]+', '', SITE_URL) or '') + '/'
+        og += f'\n<meta name="robots" content="noindex">\n<base href="{base}">'
+    return page.replace('{og}', og).replace('{ver}', ver)
+
+
 import time
 ver = str(int(time.time()))
-home = home.replace('{ver}', ver)
-menu_page = menu_page.replace('{ver}', ver)
-open(os.path.join(SITE, 'index.html'), 'w').write(home)
-open(os.path.join(SITE, 'menu.html'), 'w').write(menu_page)
+open(os.path.join(SITE, 'index.html'), 'w').write(finish(home, 'index.html'))
+open(os.path.join(SITE, 'menu.html'), 'w').write(finish(menu_page, 'menu.html'))
+open(os.path.join(SITE, '404.html'), 'w').write(finish(not_found, ''))
+
+# Settings the visitor's browser needs: where the forms go, the branch, the phone shown when a form can not be sent.
+config = {'apiBase': S['api_base'].strip().rstrip('/'), 'branches': S['branches'], 'phone': S['phone']}
+open(os.path.join(SITE, 'assets', 'config.js'), 'w').write(
+    '/* Made by tools/build_site.py from settings.json: change settings.json, not this file. */\n'
+    'window.PAVE_CONFIG = ' + json.dumps(config, ensure_ascii=False, indent=2) + '\n')
+
+robots = 'User-agent: *\nAllow: /\n'
+if SITE_URL:
+    robots += f'Sitemap: {SITE_URL}/sitemap.xml\n'
+    day = time.strftime('%Y-%m-%d')
+    urls = ''.join(f'  <url><loc>{SITE_URL}/{p}</loc><lastmod>{day}</lastmod></url>\n' for p in ('', 'menu.html'))
+    open(os.path.join(SITE, 'sitemap.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+elif os.path.exists(os.path.join(SITE, 'sitemap.xml')):
+    os.remove(os.path.join(SITE, 'sitemap.xml'))
+open(os.path.join(SITE, 'robots.txt'), 'w').write(robots)
+
+# Still to fill in before the site goes live.
+todo = []
+if not SITE_URL: todo.append('site_url (the website address)')
+if re.search(r'127\.0\.0\.1|localhost', S['api_base']) or not S['api_base'].startswith('https://'): todo.append('api_base (the software address, https://)')
+if 'X' in S['phone']: todo.append('phone')
+if 'Your street' in ' '.join(S['address']): todo.append('address')
+if todo:
+    print('Not ready to go live, settings.json still needs:', ', '.join(todo))
 print('built', len(menu), 'items in', len(cats), 'sections')

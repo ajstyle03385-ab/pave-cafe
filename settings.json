@@ -1,0 +1,11 @@
+{
+  "_help": "The restaurant's details and addresses for the website. Change them here, then run: python3 tools/build_site.py",
+  "site_url": "",
+  "api_base": "http://127.0.0.1:3001",
+  "branches": [{ "id": "pave-cafe", "name": "Pavé Cafe" }],
+  "phone": "+92 3XX XXXXXXX",
+  "address": ["Your street address", "Area, City"],
+  "map_query": "Pave Cafe",
+  "hours_short": "Open daily · 12 pm – 1 am",
+  "hours": ["Mon – Thu · 12 pm – 12 am", "Fri – Sun · 12 pm – 1 am"]
+}
