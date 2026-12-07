@@ -7,8 +7,9 @@ ke forms restaurant software (restaurant-app) mein jaate hain, is liye **pehle s
 
 | Kya | Kahan lagta hai | Abhi |
 |---|---|---|
-| Website ka address (domain), e.g. `https://pavecafe.pk` | `settings.json` → `site_url` | khali |
-| Software ka address, e.g. `https://pos.pavecafe.pk` | `settings.json` → `api_base` | `http://127.0.0.1:3001` (sirf is laptop par) |
+| Website ka address (domain) | `settings.json` → `site_url` | ✓ `https://pavecafe.com` (domain aur hosting dono Hostinger par) |
+| Software ka address: `https://pos.pavecafe.com` (taye hua) | `settings.json` → `api_base` | `http://127.0.0.1:3001` jab tak software wahan live na ho |
+| Email: `info@pavecafe.com` | `settings.json` → `email` | ✓ website par; hPanel → Emails mein mailbox banana baqi |
 | Pavé branch ki id, live software mein (Admin → Branches) | `settings.json` → `branches` aur software ka `WEBSITE_BRANCHES` | `pave-cafe` (laptop wali) |
 | Phone / WhatsApp number | `settings.json` → `phone` | `+92 3XX XXXXXXX` |
 | Asli address | `settings.json` → `address`, `map_query` | "Your street address" |
@@ -29,7 +30,7 @@ Software jahan bhi chale (Hostinger VPS ki `deploy/.env`, ya Hostinger Web App k
 
 | Naam | Value |
 |---|---|
-| `WEBSITE_ORIGINS` | Website ka exact address, `www` wala bhi: `https://pavecafe.pk,https://www.pavecafe.pk` |
+| `WEBSITE_ORIGINS` | Website ka exact address, `www` wala bhi: `https://pavecafe.com,https://www.pavecafe.com` |
 | `WEBSITE_BRANCHES` | Pavé branch ki id, e.g. `pave-cafe` |
 
 In ke baghair software website ke forms ko `refused` keh deta hai. Software ka branch `client/multi-branch`

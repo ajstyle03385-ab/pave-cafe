@@ -201,7 +201,7 @@ home = HEAD.format(
 
 <div class="wrap"><section class="visit" id="visit">
   <div class="rv"><h5>Address</h5><p>{',<br>'.join(e(a) for a in S['address'])}</p><a class="u" href="https://maps.google.com/?q={MAP}" target="_blank" rel="noopener">Get directions</a></div>
-  <div class="rv d1"><h5>Opening hours</h5><p>{'<br>'.join(e(h) for h in S['hours'])}</p><a class="u" href="{TEL}">Call us · {e(S['phone'])}</a></div>
+  <div class="rv d1"><h5>Opening hours</h5><p>{'<br>'.join(e(h) for h in S['hours'])}</p><a class="u" href="{TEL}">Call us · {e(S['phone'])}</a>{'<br><a class="u" href="mailto:' + e(S['email']) + '">' + e(S['email']) + '</a>' if S.get('email') else ''}</div>
   <div class="map dbl rv d2"><iframe title="Map to Pavé Cafe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={MAP}&amp;z=14&amp;output=embed"></iframe></div>
 </section></div>
 </main>
